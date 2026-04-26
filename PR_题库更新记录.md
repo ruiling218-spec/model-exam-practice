@@ -8,7 +8,10 @@
 - 当前分支：`main`
 - 当前首个提交：`5c73b15`
 - 当前首个提交说明：`chore: initialize model exam question bank`
-- 说明：目前只有本地仓库，还**没有配置远端**，所以还不能直接 push 或发起 GitHub PR。
+- 当前远端仓库：`https://github.com/ruiling218-spec/model-exam-practice`
+- 当前远端归属：`ruiling218-spec/model-exam-practice`
+- 远端可见性：`public`
+- 约定：以后题库新增内容默认继续提到这个 GitHub 仓库。
 - 用途：持续记录“下一次要提进 PR 的题库改动”；后续接上远端仓库后，按这份清单继续提。
 
 ## 提 PR 原则
