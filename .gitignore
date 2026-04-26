@@ -10,6 +10,7 @@ output/
 # Common dependency and cache directories
 **/node_modules/
 **/__pycache__/
+**/target/
 .pytest_cache/
 
 # Local evaluation notes
