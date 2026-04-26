@@ -4,9 +4,12 @@
 
 - 日期：`2026-04-26`
 - 当前工作目录：`/Users/guoruiling/Desktop/模型考试实战`
-- 现状：这个目录目前**不是 git 仓库**，所以暂时不能直接创建 branch、commit、push 或发起 GitHub PR。
-- 补充确认：已在 `/Users/guoruiling/Desktop` 范围内搜索 `.git` 目录，当前没有找到这个题库对应的 git 工作副本。
-- 用途：先把“下一次要提进 PR 的题库改动”持续记在这里；后续拿到 git 仓库版本后，按这份清单继续提。
+- 现状：这个目录现在已经初始化为本地 git 仓库。
+- 当前分支：`main`
+- 当前首个提交：`5c73b15`
+- 当前首个提交说明：`chore: initialize model exam question bank`
+- 说明：目前只有本地仓库，还**没有配置远端**，所以还不能直接 push 或发起 GitHub PR。
+- 用途：持续记录“下一次要提进 PR 的题库改动”；后续接上远端仓库后，按这份清单继续提。
 
 ## 提 PR 原则
 
