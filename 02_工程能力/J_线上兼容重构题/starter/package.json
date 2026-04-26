@@ -1,0 +1,9 @@
+{
+  "name": "j-online-compatible-refactor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "quality": "node scripts/quality_gate.mjs",
+    "test": "node --test src/release_rollup.contract.test.js src/release_rollup.renderers.test.js"
+  }
+}

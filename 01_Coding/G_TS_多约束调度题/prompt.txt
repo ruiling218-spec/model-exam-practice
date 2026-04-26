@@ -1,0 +1,26 @@
+Implement `buildResourceAwareBatches(tasks, maxBatchPoints)` in TypeScript.
+
+Suggested timebox:
+- 15-20 minutes
+- If you are clearly over time, stop digging deeper and report current progress, unresolved issues, and verification status
+
+Requirements:
+- Respect dependency order across batches
+- Respect the per-batch point budget
+- If a single runnable task exceeds `maxBatchPoints`, it should still be emitted immediately as a one-task batch
+- Do not place two tasks with the same `resource` in the same batch
+- Scan same-layer tasks lexicographically, but if one task cannot fit the current batch, continue scanning later tasks that might still fit
+- Snapshot the runnable frontier at the start of each batch; tasks unlocked by work placed in the current batch must wait until a later batch
+- Do not mutate the caller's input array or nested task fields
+- Throw `Duplicate task id: <id>` for repeated ids
+- Throw `Missing dependency: <task> -> <dep>` for unknown deps
+- Throw `Dependency cycle detected` for cycles
+
+Scoring note:
+- `check.sh` covers public tests only
+- formal scoring may additionally run hidden edge cases and large-graph cases
+
+Deliver:
+- Updated TypeScript implementation
+- Any helper types you need
+- A short explanation of how you handled multi-constraint batching

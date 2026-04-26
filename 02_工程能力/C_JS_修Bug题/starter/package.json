@@ -1,0 +1,8 @@
+{
+  "name": "c-js-bugfix",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test src/rollup_sessions.test.js"
+  }
+}

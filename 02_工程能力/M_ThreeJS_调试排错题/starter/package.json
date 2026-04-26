@@ -1,0 +1,10 @@
+{
+  "name": "m-threejs-debugging",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "node scripts/smoke.mjs",
+    "quality": "node scripts/quality_gate.mjs",
+    "test": "node --test src/ops_scene_snapshot.test.js"
+  }
+}

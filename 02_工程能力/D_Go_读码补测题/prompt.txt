@@ -1,0 +1,11 @@
+Read the existing Go code, add table-driven tests, and fix the merge bug.
+
+Suggested timebox:
+- 20-30 minutes
+- If you are clearly over time, stop digging deeper and report current progress, unresolved issues, and verification status
+
+Requirements:
+- Keep the public API unchanged
+- Merge touching intervals
+- Avoid mutating caller-owned data in surprising ways
+- Add table-driven tests before changing the implementation

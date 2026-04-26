@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>N Simulator Console Starter</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        background: #08111f;
+        color: #eff3f8;
+      }
+      #shell {
+        display: grid;
+        grid-template-columns: 260px 1fr 320px;
+        min-height: 100vh;
+      }
+      aside, section {
+        padding: 18px;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      #performance-panel {
+        border-right: none;
+        background: rgba(7, 15, 28, 0.92);
+      }
+      .card {
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        background: rgba(255, 255, 255, 0.05);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="shell">
+      <aside id="control-panel"></aside>
+      <aside id="filter-bar"></aside>
+      <section id="event-log"></section>
+      <aside id="entity-inspector"></aside>
+      <section id="replay-panel"></section>
+      <aside id="performance-panel"></aside>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

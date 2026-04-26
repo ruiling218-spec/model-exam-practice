@@ -1,0 +1,13 @@
+{
+  "name": "a-ts-dependency-batches",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsx --test src/build_dependency_batches.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  }
+}

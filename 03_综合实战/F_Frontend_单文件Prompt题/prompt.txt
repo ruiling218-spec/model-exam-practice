@@ -1,0 +1,19 @@
+Objective:
+Build a polished single-file Three.js HTML demo of a "Möbius Strip Highway".
+
+Suggested timebox:
+- 25-35 minutes
+- If you are clearly over time, stop digging deeper and report current progress, unresolved issues, and verification status
+
+Hard constraints:
+- Output must be a single self-contained HTML file
+- Use ES Modules + importmap via CDN
+- Procedurally generate a true Möbius strip road or surface
+- Use InstancedMesh vehicles
+- Add at least 3 meaningful sliders for scene control
+- Include a short note about performance tradeoffs
+
+Bonus polish:
+- Custom shader background
+- Bloom or other post-processing
+- Stronger lighting, camera motion, color direction, or atmosphere

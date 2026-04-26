@@ -1,0 +1,18 @@
+Implement `buildDependencyBatches(tasks, maxBatchPoints)` in TypeScript.
+
+Suggested timebox:
+- 15-20 minutes
+- If you are clearly over time, stop digging deeper and report current progress, unresolved issues, and verification status
+
+Requirements:
+- Respect dependency order across batches
+- Respect the per-batch point budget
+- If a single runnable task exceeds `maxBatchPoints`, it should still be emitted as a one-task batch
+- Sort same-layer tasks lexicographically
+- Throw `Missing dependency: <task> -> <dep>` for unknown deps
+- Throw `Dependency cycle detected` for cycles
+
+Deliver:
+- Updated TypeScript implementation
+- Any helper types you need
+- A short explanation of edge cases handled

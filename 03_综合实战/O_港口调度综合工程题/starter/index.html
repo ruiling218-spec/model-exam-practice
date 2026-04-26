@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O Port Scheduling Engineering Starter</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        background: #07111d;
+        color: #eef4ff;
+      }
+      #scene-root {
+        width: 100vw;
+        height: 100vh;
+      }
+      .panel {
+        position: fixed;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: rgba(8, 17, 31, 0.84);
+        border: 1px solid rgba(119, 196, 255, 0.24);
+        backdrop-filter: blur(10px);
+      }
+      #control-panel {
+        top: 16px;
+        left: 16px;
+        width: 280px;
+      }
+      #task-panel {
+        top: 16px;
+        right: 16px;
+        width: 320px;
+      }
+      #inspector-panel {
+        bottom: 16px;
+        left: 16px;
+        width: 280px;
+      }
+      #yard-summary {
+        bottom: 16px;
+        right: 16px;
+        width: 280px;
+      }
+      button {
+        margin-top: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(119, 196, 255, 0.45);
+        background: #10314f;
+        color: #eef4ff;
+        cursor: pointer;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 4px 0;
+      }
+      pre {
+        white-space: pre-wrap;
+        margin: 0;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.165.0/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="scene-root"></div>
+
+    <aside id="control-panel" class="panel">
+      <strong>Port Starter</strong>
+      <div>Focus mode: <span id="focus-mode">all</span></div>
+      <div>Ship state: <span id="ship-state">unloading</span></div>
+      <button id="focus-toggle" type="button">Toggle ship-only focus</button>
+    </aside>
+
+    <section id="task-panel" class="panel">
+      <strong>Active Tasks</strong>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Container</th>
+            <th>Phase</th>
+          </tr>
+        </thead>
+        <tbody id="task-body"></tbody>
+      </table>
+    </section>
+
+    <aside id="inspector-panel" class="panel">
+      <strong>Inspector</strong>
+      <pre id="inspector-body">No selection</pre>
+    </aside>
+
+    <section id="yard-summary" class="panel">
+      <strong>Summary</strong>
+      <pre id="summary-body"></pre>
+    </section>
+
+    <script type="module">
+      import * as THREE from 'three';
+      import {
+        advancePortTick,
+        buildInspector,
+        buildPortSummary,
+        createPortScheduleModel,
+      } from './src/create_port_schedule_model.js';
+
+      const model = createPortScheduleModel({
+        selectedEntityId: 'cont-1',
+        initialContainerCount: 4,
+        activeTaskLimit: 1,
+      });
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      document.getElementById('scene-root').append(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color('#07111d');
+
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 200);
+      camera.position.set(7, 8, 12);
+      camera.lookAt(0, 0, 0);
+
+      scene.add(new THREE.AmbientLight('#accfff', 1.0));
+      const key = new THREE.DirectionalLight('#ffffff', 1.2);
+      key.position.set(8, 12, 6);
+      scene.add(key);
+
+      const water = new THREE.Mesh(
+        new THREE.PlaneGeometry(18, 18),
+        new THREE.MeshStandardMaterial({ color: '#12314d', roughness: 0.5, metalness: 0.2 })
+      );
+      water.rotation.x = -Math.PI / 2;
+      scene.add(water);
+
+      const dock = new THREE.Mesh(
+        new THREE.BoxGeometry(6, 0.4, 3),
+        new THREE.MeshStandardMaterial({ color: '#5a6574' })
+      );
+      dock.position.set(0.8, 0.2, 0);
+      scene.add(dock);
+
+      const ship = new THREE.Mesh(
+        new THREE.BoxGeometry(3.8, 1.1, 1.5),
+        new THREE.MeshStandardMaterial({ color: '#23344b' })
+      );
+      ship.position.set(-2.8, 0.75, 0);
+      scene.add(ship);
+
+      const crane = new THREE.Mesh(
+        new THREE.BoxGeometry(0.45, 3.1, 0.45),
+        new THREE.MeshStandardMaterial({ color: '#f5b554' })
+      );
+      crane.position.set(1.0, 1.7, -0.8);
+      scene.add(crane);
+
+      const yard = new THREE.Mesh(
+        new THREE.BoxGeometry(3.4, 0.25, 3.4),
+        new THREE.MeshStandardMaterial({ color: '#3f4a58' })
+      );
+      yard.position.set(4.4, 0.13, 0.2);
+      scene.add(yard);
+
+      const vehicle = new THREE.Mesh(
+        new THREE.BoxGeometry(0.9, 0.35, 0.5),
+        new THREE.MeshStandardMaterial({ color: '#45d3ff' })
+      );
+      vehicle.position.set(0.1, 0.38, 0.9);
+      scene.add(vehicle);
+
+      document.getElementById('focus-toggle').addEventListener('click', () => {
+        model.config.focusMode = model.config.focusMode === 'all' ? 'ship-only' : 'all';
+        renderPanels();
+      });
+
+      function renderPanels() {
+        const summary = buildPortSummary(model);
+        const inspector = buildInspector(model);
+
+        document.getElementById('focus-mode').textContent = model.config.focusMode;
+        document.getElementById('ship-state').textContent = summary.shipState;
+        document.getElementById('summary-body').textContent = JSON.stringify(summary, null, 2);
+        document.getElementById('inspector-body').textContent = inspector
+          ? JSON.stringify(inspector, null, 2)
+          : 'No visible selection';
+
+        const taskBody = document.getElementById('task-body');
+        taskBody.innerHTML = '';
+        for (const task of model.tasks.filter((entry) => entry.phase !== 'completed')) {
+          const row = document.createElement('tr');
+          row.innerHTML = `<td>${task.id}</td><td>${task.containerId}</td><td>${task.phase}</td>`;
+          taskBody.append(row);
+        }
+      }
+
+      let lastTick = 0;
+      function animate(now = 0) {
+        requestAnimationFrame(animate);
+
+        if (now - lastTick > 700) {
+          advancePortTick(model);
+          renderPanels();
+          lastTick = now;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      renderPanels();
+      animate();
+
+      addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    </script>
+  </body>
+</html>

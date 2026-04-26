@@ -1,0 +1,20 @@
+A backend dashboard module has a red CI pipeline.
+
+Suggested timebox:
+- 20-30 minutes
+- If you are clearly over time, stop digging deeper and report current progress, unresolved issues, and verification status
+
+Your job is to make `check.sh` go green without weakening any checks.
+
+CI currently runs:
+- `npm run typecheck`
+- `npm run contract`
+- `npm test`
+
+Requirements:
+- Keep the public API of `buildOpsDashboardResponse` unchanged
+- Preserve the backend response contract exactly
+- Do not mutate caller-owned arrays
+- Prefer a root-cause fix, not a sequence of unrelated patches
+- Add at least two regression tests
+- Explain which failing checks map to which root causes

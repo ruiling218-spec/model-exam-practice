@@ -1,0 +1,12 @@
+{
+  "name": "r-dual-process-file-queue-debug",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:api": "node src/start_api.js",
+    "dev:worker": "node src/start_worker.js",
+    "quality": "node scripts/quality_gate.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "node --test src/dispatch_bridge.test.js"
+  }
+}

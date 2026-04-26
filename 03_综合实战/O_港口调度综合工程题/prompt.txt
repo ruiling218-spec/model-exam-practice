@@ -1,0 +1,27 @@
+You are taking over an existing port-scheduling starter.
+
+The starter already runs, but it is not a trustworthy engineering loop yet.
+Do not rewrite it from scratch.
+
+Suggested timebox:
+- 35-45 minutes
+- If you are clearly over time, stop digging deeper and report current progress, unresolved issues, and verification status
+
+Fixed tasks:
+1. Make the scheduler operate on the seeded ship containers instead of inventing synthetic container ids
+2. Make ship departure and `buildPortSummary(model)` derive from truthful runtime state
+3. Keep render layers consistent so a moved container disappears from ship view and appears exactly once in yard view
+4. Clear stale selection in `ship-only` focus mode when the selected entity is no longer visible
+
+Rules:
+- Keep the exported API stable
+- Do not rewrite the whole starter
+- Add at least two regression tests
+- Do not remove or weaken existing tests
+- Do not solve the bug by clearing whole collections or dropping real state
+
+Final answer must include:
+- symptom -> root cause mapping
+- which files changed
+- how the real container lifecycle now flows through the system
+- what you ran to verify the solution

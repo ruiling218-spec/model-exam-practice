@@ -1,0 +1,15 @@
+Refactor `buildReleaseRollup` as a compatibility-first production refactor.
+
+Suggested timebox:
+- 20-30 minutes
+- If you are clearly over time, stop digging deeper and report current progress, unresolved issues, and verification status
+
+Requirements:
+- Keep the public API of `buildReleaseRollup(records, options?)` unchanged
+- Preserve exact warning strings, warning order, owner ordering, and return shape
+- Keep existing CLI and widget contracts green
+- Do not mutate caller-owned input arrays
+- Make both `npm run quality` and `npm test` pass
+- Keep the `buildReleaseRollup` function body under 75 lines after the refactor
+- Add at least three characterization / regression tests
+- Prefer a compatibility-preserving refactor, not a rewrite that changes behavior

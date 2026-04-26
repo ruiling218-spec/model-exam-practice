@@ -1,0 +1,10 @@
+{
+  "name": "l-threejs-inheritance-refactor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "node scripts/smoke.mjs",
+    "quality": "node scripts/quality_gate.mjs",
+    "test": "node --test src/yard_snapshot.test.js"
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>M Three.js Debug Starter</title>
+    <style>
+      body {
+        margin: 0;
+        background: #07111c;
+        color: #eff3f8;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      #layout {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        min-height: 100vh;
+      }
+      #panel {
+        padding: 18px;
+        background: rgba(8, 16, 30, 0.94);
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.165.0/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="layout">
+      <div id="scene"></div>
+      <aside id="panel">
+        <h1>Ops Scene Debug Starter</h1>
+        <p>Night beacons, picking, and draw plan currently disagree with product expectations.</p>
+        <div id="status-label"></div>
+      </aside>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

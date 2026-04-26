@@ -1,0 +1,19 @@
+Complete the `sprint_report` Rust CLI.
+
+Suggested timebox:
+- 25-35 minutes
+- If you are clearly over time, stop digging deeper and report current progress, unresolved issues, and verification status
+
+Input format:
+`owner|status|points|title`
+
+Required command:
+- `summary <file>`
+
+Output must be markdown and include:
+- total items
+- blocked items
+- done points
+- owner totals
+
+Handle malformed lines and unknown statuses with a clear non-zero exit.

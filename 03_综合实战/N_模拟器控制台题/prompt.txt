@@ -1,0 +1,24 @@
+You are given an existing simulator starter and need to build a usable control console on top of it.
+
+This is not a scene-generation task. It is a product-front-end task.
+
+Suggested timebox:
+- 25-35 minutes
+- If you are clearly over time, stop digging deeper and report current progress, unresolved issues, and verification status
+
+Fixed tasks:
+1. Add event-log filtering with `severityFilter` and `entityTypeFilter`
+2. Add a real selected-entity inspector card with id / label / type / status / lastEventTick / statusTone / inspectorSummary
+3. Make the replay window honor `cursorTick` and `windowSize`
+4. Add performance panel data for `fps`, `activeEntities`, and `updateCostMs`
+
+Rules:
+- Keep the exported API stable
+- Do not rewrite the whole starter
+- Add at least two regression tests
+- Keep the control console structured and auditable
+
+Final answer must include:
+- what data model changes you made
+- how log filters and replay are wired
+- how you avoided making the console itself too expensive

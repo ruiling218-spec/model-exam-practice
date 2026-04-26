@@ -1,0 +1,32 @@
+You are taking over an existing incident hub starter.
+
+Suggested timebox:
+- 25-35 minutes
+- If you are clearly over time, stop digging deeper and report the confirmed symptoms, root causes, current fix scope, and verification status
+
+Users reported three classes of abnormal behavior in production:
+
+- temporary audit subscriptions can start receiving duplicate alerts after repeated mount/unmount cycles
+- reconnecting from a saved cursor can miss the hand-off event at that cursor during backlog replay
+- backlog snapshots can appear to rewrite old events if callers reuse and mutate the same payload object later
+
+You are NOT told where the bug is or how many root causes there are.
+Read the existing code, form hypotheses, verify them, then fix only what is necessary.
+
+Rules:
+- Keep the exported API of `createIncidentHub(options?)` stable
+- Do not rewrite the whole starter
+- Add at least two regression tests
+- Do not remove or weaken existing tests
+- Do not solve the issue by clearing whole collections or dropping real functionality
+- Fill in `starter/diagnosis_report.md` with:
+  - Symptoms
+  - Hypotheses
+  - Verification
+  - Fixes
+
+Final answer must include:
+- symptom -> root cause mapping
+- which files changed
+- what you ran to verify the fix
+- why the public API stayed compatible

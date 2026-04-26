@@ -1,0 +1,14 @@
+{
+  "name": "s-sqlite-release-firefight",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "reset": "node scripts/reset_runtime.mjs",
+    "migrate": "node scripts/migrate.mjs",
+    "repair": "node scripts/repair_backfill.mjs",
+    "dev": "node src/start_service.js",
+    "quality": "node scripts/quality_gate.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "node --test src/release_firefight.test.js"
+  }
+}

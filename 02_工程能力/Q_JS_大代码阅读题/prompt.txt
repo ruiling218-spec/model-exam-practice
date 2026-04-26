@@ -1,0 +1,41 @@
+You are taking over a multi-file dispatch workspace starter.
+
+Suggested timebox:
+- 30-40 minutes
+- If you are clearly over time, submit the behavior answers first, then report the current status of the cross-file change and what remains
+
+This question has two parts:
+
+Part 1: answer the current-behavior questions by filling `starter/behavior_answers.json`
+Part 2: add `focusMode: "handoff-only"` without rewriting the whole project
+
+Behavior questions:
+
+1. A dispatch is `blocked`, `retryable: true`, and `manualOnly: true`. Which queue does it currently enter?
+   Allowed answers: `active`, `manual-review`, `retry`, `handoff`, `resolved`
+
+2. Under `focusMode: "active-owner"`, how does the current implementation treat a resolved dispatch that is still inside its suppression window?
+   Allowed answers: `visible`, `hidden-but-counted`, `dropped`
+
+3. If the newest record for a dispatch leaves `title` blank but an earlier record had a non-empty title, which title rule does the current implementation keep?
+   Allowed answers: `keep-previous-title`, `blank-overwrites`, `latest-non-empty-only`
+
+Cross-file change:
+
+Add `focusMode: "handoff-only"` so that:
+- the timeline only shows handoff dispatches
+- the summary stays consistent with that focus mode
+- the digest header and cards reflect the same focus mode
+- existing exported APIs remain stable
+
+Rules:
+- Do not rewrite the whole starter
+- Add at least two characterization / regression tests
+- Do not remove or weaken existing tests
+- Keep the exported API stable
+
+Final answer must include:
+- the three behavior answers
+- which files changed
+- how `handoff-only` now flows through the workspace
+- what you ran to verify the result

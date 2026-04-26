@@ -1,0 +1,42 @@
+Build a polished single-file Three.js HTML demo of a live container-port scheduling scene.
+
+Suggested timebox:
+- 25-35 minutes
+- If you are clearly over time, stop digging deeper and report current progress, unresolved issues, and verification status
+
+Hard constraints:
+- Single self-contained HTML file
+- Use Three.js via CDN + importmap
+- No build tools, no npm install
+- Include a minimal task queue / scheduler
+- Include a minimal state system for ship / crane / vehicle / container flow
+- Include picking or selection feedback
+- Include at least one real UI control that changes runtime behavior
+
+Minimum scene entities:
+- ship
+- crane
+- yard
+- transport vehicle
+
+Required runtime behaviors:
+- scene starts with pending unload tasks
+- crane moves containers from ship to vehicle
+- vehicle moves containers to the yard
+- selected object shows live status or summary
+
+Scoring focus:
+- state transitions are real, not fake labels
+- objects cooperate through tasks
+- code stays readable inside a single file
+
+Bonus polish:
+- time-of-day lighting
+- water shader
+- fog / particle atmosphere
+- FPS or throughput overlay
+
+In your final answer, include:
+- which systems you built
+- which runtime behaviors you verified
+- what visual or performance tradeoffs you made

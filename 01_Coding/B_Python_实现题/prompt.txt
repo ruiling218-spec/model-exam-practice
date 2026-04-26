@@ -1,0 +1,20 @@
+Implement `extract_actions(markdown: str) -> dict`.
+
+Suggested timebox:
+- 15-20 minutes
+- If you are clearly over time, stop digging deeper and report current progress, unresolved issues, and verification status
+
+Parse checkbox lines only.
+
+Required tags:
+- owner: `@owner`
+- due date: `due:YYYY-MM-DD`
+- priority: `#p1`, `#p2`, `#p3`
+
+Return:
+- `items`: normalized task objects
+- `warnings`: missing owner / missing due for incomplete tasks, in input order
+
+Warning string format must be exact:
+- `Missing owner for: <text>`
+- `Missing due date for: <text>`

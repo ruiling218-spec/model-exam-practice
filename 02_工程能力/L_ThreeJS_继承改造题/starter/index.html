@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>L Three.js Inheritance Refactor Starter</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        background: #07111c;
+        color: #eff3f8;
+      }
+      #app {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        min-height: 100vh;
+      }
+      #scene {
+        min-height: 100vh;
+      }
+      #panel {
+        padding: 20px;
+        background: rgba(9, 18, 32, 0.94);
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .card {
+        padding: 10px 12px;
+        border-radius: 12px;
+        margin-bottom: 8px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.165.0/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <div id="scene"></div>
+      <aside id="panel">
+        <h1>Yard Snapshot</h1>
+        <p>This starter already runs, but its filter / selection compatibility is broken.</p>
+        <label>
+          Focus Mode
+          <select id="focus-mode">
+            <option value="all">all</option>
+            <option value="busy-only">busy-only</option>
+          </select>
+        </label>
+        <div id="summary" class="card"></div>
+        <div id="cards"></div>
+      </aside>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

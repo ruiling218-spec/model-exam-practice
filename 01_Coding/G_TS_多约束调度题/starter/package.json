@@ -1,0 +1,15 @@
+{
+  "name": "g-ts-resource-batches",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:public",
+    "test:public": "tsx --test src/build_resource_batches.test.ts",
+    "test:hidden": "tsx --test ../hidden_tests/build_resource_batches.hidden.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "h-js-weekly-bugfix",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test src/rollup_weekly_sessions.test.js"
+  }
+}

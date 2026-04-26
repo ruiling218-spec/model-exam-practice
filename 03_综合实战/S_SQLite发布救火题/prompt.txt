@@ -1,0 +1,36 @@
+You are taking over a local Node.js service backed by a SQLite database.
+
+This is a release-firefight question, not a pure SQL drill.
+The starter boots, but the post-release data and API behavior are not trustworthy.
+
+Suggested timebox:
+- 45-60 minutes
+- If you are clearly over time, stop digging deeper and report current progress, confirmed root causes, unresolved issues, and verification status
+
+Fixed tasks:
+1. Make migration and repair/backfill restore historical data correctly
+2. Make `/orders` and `/orders/:id` handle mixed old/new data correctly
+3. Make `/summary` produce truthful aggregates on repaired data
+4. Add at least two regression tests and complete `starter/investigation_report.md`
+
+Rules:
+- Keep the service entry point and public HTTP API stable
+- Do not rewrite the whole starter
+- Do not weaken checks or existing tests
+- Prefer root-cause fixes over hardcoded public-sample patches
+
+You are expected to use real terminal steps such as:
+- running `npm run reset`
+- running `npm run migrate`
+- running `npm run repair`
+- starting the local service
+- calling `/health`, `/orders`, `/orders/:id`, `/summary`
+- inspecting the SQLite database and service log
+- then running `check.sh`
+
+Final answer must include:
+- command timeline
+- symptom -> root cause mapping
+- which files changed
+- how migration, repair, query compatibility, and summary consistency now work
+- what you ran to verify the solution

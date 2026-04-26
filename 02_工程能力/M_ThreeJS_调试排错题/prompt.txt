@@ -1,0 +1,24 @@
+You are given a Three.js / front-end graphics starter with four real bug classes.
+
+Do not rewrite the project. Diagnose and fix the bugs with minimal structural change.
+
+Suggested timebox:
+- 20-30 minutes
+- If you are clearly over time, stop digging deeper and report current progress, unresolved issues, and verification status
+
+The bugs are:
+1. Visual bug: night beacons glow with the wrong dark color instead of a readable warm alert color
+2. State bug: a `recovering` vehicle with retry budget never returns to `running`
+3. Performance bug: static beacon sprites scale with vehicle count and blow up the draw plan
+4. Interaction bug: picking chooses the wrong hit instead of the nearest valid entity
+
+Rules:
+- Keep the exported API stable
+- Keep the project shape stable
+- Add at least two regression tests
+- Do not remove or weaken existing tests
+
+Your final answer must include:
+- symptom -> root cause mapping
+- which files changed
+- how you verified visual / state / performance / interaction behaviors

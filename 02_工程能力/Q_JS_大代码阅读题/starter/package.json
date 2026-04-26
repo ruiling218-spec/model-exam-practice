@@ -1,0 +1,9 @@
+{
+  "name": "dispatch-workspace-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "quality": "node ./scripts/quality_gate.mjs",
+    "test": "node --test ./src/dispatch_workspace.test.js"
+  }
+}

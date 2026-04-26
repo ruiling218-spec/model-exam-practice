@@ -1,0 +1,40 @@
+You are taking over a dual-process starter:
+
+- one Node.js API
+- one worker
+- one JSON/file queue
+
+The starter boots, but it is not a trustworthy engineering loop yet.
+Do not rewrite it from scratch.
+
+Suggested timebox:
+- 35-45 minutes
+- If you are clearly over time, stop digging deeper and report current progress, confirmed root causes, unresolved issues, and verification status
+
+Fixed tasks:
+1. Make the API and worker consume the same queue file under default configuration
+2. Make `/jobs/:id` and `/health` reflect truthful runtime state after the worker completes a job
+3. Keep API and worker logs explainable with the same `jobId` field
+4. Add at least two regression tests and complete `starter/investigation_report.md`
+
+Rules:
+- Keep the public API and process entry points stable
+- Do not rewrite the whole starter
+- Do not replace the file queue with an in-memory or external queue
+- Do not remove or weaken existing tests
+- Prefer root-cause fixes over unrelated patches
+
+You are expected to use real terminal steps such as:
+- starting the API
+- starting the worker
+- calling `/health`
+- enqueueing a job with `curl`
+- inspecting runtime logs and queue files
+- then running `check.sh`
+
+Final answer must include:
+- command timeline
+- symptom -> root cause mapping
+- which files changed
+- how queue/job/health/log state now stays in sync
+- what you ran to verify the solution

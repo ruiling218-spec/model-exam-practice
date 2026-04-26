@@ -1,0 +1,13 @@
+Fix the bug(s) in `rollupSessionsByLocalWeek`.
+
+Suggested timebox:
+- 20-30 minutes
+- If you are clearly over time, stop digging deeper and report current progress, unresolved issues, and verification status
+
+Rules:
+- Keep the public API unchanged
+- Prefer a minimal fix
+- Respect timezone offset minutes correctly when the offset shifts a session into the previous or next local week
+- Avoid mutating caller-owned input arrays
+- Keep existing tests green
+- Add at least two regression tests

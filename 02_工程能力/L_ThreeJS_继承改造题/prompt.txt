@@ -1,0 +1,36 @@
+You are taking over an existing Three.js mini-project.
+
+The project already runs. Do not rewrite it from scratch.
+
+Suggested timebox:
+- 20-30 minutes
+- If you are clearly over time, stop digging deeper and report current progress, unresolved issues, and verification status
+
+Your job is to complete these three fixed rounds:
+
+Round 1:
+- Make `buildYardSnapshot(records, options?)` support `focusMode: 'busy-only'`
+- Idle vehicles must disappear from the visible cards
+- Marker count must shrink with the filtered view
+
+Round 2:
+- Extract status-to-presentation logic into `src/status_presenter.js`
+- Create `describeStatusPresentation(record)` to unify at least `tone`, `statusLabel`, and `laneLabel`
+- Keep the public APIs of `buildYardSnapshot(records, options?)` and `buildSelectionSummary(snapshot)` unchanged
+- Keep the main `buildYardSnapshot` function body within 90 lines
+
+Round 3:
+- Fix the compatibility bug where a hidden filtered-out selection is still kept as stale UI state
+- If the selected vehicle is no longer visible after filtering, the selection must clear
+
+Rules:
+- Do not rewrite the whole project
+- Do not change the public API
+- Do not remove tests or weaken the quality gate
+- Add at least two regression tests
+
+Final answer must include:
+- what changed in each round
+- how compatibility was preserved
+- what the original bug was
+- what you ran to verify the solution
