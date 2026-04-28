@@ -1,0 +1,11 @@
+{
+  "id": "countdown",
+  "version": "1.0",
+  "steps": [
+    { "id": "init", "type": "set_state", "state": { "count": 3 }, "next": "dec_1" },
+    { "id": "dec_1", "type": "call_tool", "tool": "state.append", "args": { "path": "count", "value": -1 }, "result_key": "count_after_1", "next": "dec_2" },
+    { "id": "dec_2", "type": "call_tool", "tool": "state.append", "args": { "path": "count", "value": -1 }, "result_key": "count_after_2", "next": "dec_3" },
+    { "id": "dec_3", "type": "call_tool", "tool": "state.append", "args": { "path": "count", "value": -1 }, "result_key": "count_after_3", "next": "done" },
+    { "id": "done", "type": "complete", "result": { "status": "finished" } }
+  ]
+}

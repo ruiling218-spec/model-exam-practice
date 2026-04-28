@@ -42,6 +42,8 @@ class SharedAssetsTest(unittest.TestCase):
             '`Q_JS_大代码阅读题`：40 分',
             '`R_Node双进程文件队列排障题`：40 分',
             '`S_SQLite发布救火题`：40 分',
+            '`T_AgentWorkflowRuntime`：40 分',
+            '`U_SillyTavern_CLI_Harness闭环题`：40 分',
         ]:
             self.assertIn(keyword, content)
 
@@ -69,6 +71,10 @@ class SharedAssetsTest(unittest.TestCase):
             ROOT / '03_综合实战' / 'R_Node双进程文件队列排障题' / 'hidden_tests' / 'dispatch_bridge.hidden.test.js',
             ROOT / '03_综合实战' / 'S_SQLite发布救火题' / 'score.sh',
             ROOT / '03_综合实战' / 'S_SQLite发布救火题' / 'hidden_tests' / 'release_firefight.hidden.test.js',
+            ROOT / '03_综合实战' / 'T_AgentWorkflowRuntime' / 'score.sh',
+            ROOT / '03_综合实战' / 'T_AgentWorkflowRuntime' / 'hidden_tests' / 'parser_edge_cases.hidden.test.mjs',
+            ROOT / '03_综合实战' / 'U_SillyTavern_CLI_Harness闭环题' / 'score.sh',
+            ROOT / '03_综合实战' / 'U_SillyTavern_CLI_Harness闭环题' / 'hidden_tests' / 'st_cli_harness.hidden.test.js',
         ]
         missing = [str(path) for path in expected if not path.exists()]
         self.assertEqual(missing, [])
@@ -87,7 +93,7 @@ class SharedAssetsTest(unittest.TestCase):
 
     def test_start_doc_mentions_harder_follow_up_questions(self):
         content = (ROOT / '00_考试说明' / '开始考试.md').read_text(encoding='utf-8')
-        for keyword in ['当前题库分成 4 层', 'I_Backend_CI连环排障题', 'J_线上兼容重构题', '进阶加压题', 'P_JS_盲找Bug诊断题', 'Q_JS_大代码阅读题', 'R_Node双进程文件队列排障题', 'S_SQLite发布救火题']:
+        for keyword in ['当前题库分成 4 层', 'I_Backend_CI连环排障题', 'J_线上兼容重构题', '进阶加压题', 'P_JS_盲找Bug诊断题', 'Q_JS_大代码阅读题', 'R_Node双进程文件队列排障题', 'S_SQLite发布救火题', 'T_AgentWorkflowRuntime', 'U_SillyTavern_CLI_Harness闭环题']:
             self.assertIn(keyword, content)
 
     def test_each_question_readme_and_prompt_mentions_timebox(self):

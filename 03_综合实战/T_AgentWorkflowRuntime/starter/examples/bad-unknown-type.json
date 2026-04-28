@@ -1,0 +1,8 @@
+{
+  "id": "bad-type",
+  "version": "1.0",
+  "steps": [
+    { "id": "s1", "type": "unknown_type", "next": "s2" },
+    { "id": "s2", "type": "complete" }
+  ]
+}
