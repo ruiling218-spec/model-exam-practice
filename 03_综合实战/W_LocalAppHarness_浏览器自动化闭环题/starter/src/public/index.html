@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout Harness Demo</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main id="app" data-testid="app-root">
+      <header class="hero">
+        <p class="eyebrow">LocalApp Harness Demo</p>
+        <h1>Checkout flow with async UI state</h1>
+        <p id="status" role="status">Signed out</p>
+        <button type="button" data-testid="open-login">Sign in</button>
+      </header>
+
+      <section id="account-panel" data-testid="account-panel" hidden>
+        <h2>Account</h2>
+        <label>Name <input id="name" name="name" autocomplete="off"></label>
+        <label>Email <input id="email" name="email" autocomplete="off"></label>
+        <button type="button" data-testid="continue-login">Continue</button>
+      </section>
+
+      <section id="catalog-panel" data-testid="catalog-panel">
+        <h2>Catalog</h2>
+        <article>
+          <h3>Lamp</h3>
+          <p>$100</p>
+          <button type="button">Add Lamp</button>
+        </article>
+      </section>
+
+      <aside id="recommendations" data-testid="recommendations">
+        <h2>Recommended</h2>
+        <button type="button" disabled>Add Lamp</button>
+      </aside>
+
+      <section id="cart-panel" data-testid="cart-panel">
+        <h2>Cart</h2>
+        <p id="cart-count">Cart: 0 items</p>
+        <label>Coupon <input id="coupon" name="coupon" autocomplete="off"></label>
+        <button type="button" data-testid="apply-coupon">Apply coupon</button>
+        <p id="total">Total: $0</p>
+        <button type="button" data-testid="place-order">Place order</button>
+      </section>
+
+      <section id="confirmation-panel" data-testid="confirmation-panel">
+        <h2>Confirmation</h2>
+        <p id="confirmation">No order yet</p>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

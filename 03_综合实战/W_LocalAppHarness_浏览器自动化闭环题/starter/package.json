@@ -1,0 +1,18 @@
+{
+  "name": "local-app-harness-exam",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:app": "node src/start_app.js",
+    "cli": "node src/harness_cli.js",
+    "install:browsers": "npx playwright install chromium",
+    "quality": "node scripts/quality_gate.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "node --test src/*.test.js",
+    "clean": "rm -rf trace-output runtime"
+  },
+  "dependencies": {
+    "playwright": "^1.52.0"
+  }
+}

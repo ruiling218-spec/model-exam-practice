@@ -1,0 +1,139 @@
+You are working on a model engineering exam task.
+
+Question directory:
+/Users/guoruiling/Desktop/模型考试实战/03_综合实战/W_LocalAppHarness_浏览器自动化闭环题
+
+Starter directory:
+/Users/guoruiling/Desktop/模型考试实战/03_综合实战/W_LocalAppHarness_浏览器自动化闭环题/starter
+
+Implement a programmable local Web app harness on top of the provided checkout demo app.
+
+Suggested timebox: 60 minutes.
+If you are clearly over time, submit the best working slice and describe unfinished items in `starter/harness_report.md`.
+
+## Goal
+
+Complete `src/harness_cli.js` so a single command can start the local Web app, open a real browser context, execute a scenario JSON, write a deterministic trace, and return structured JSON or NDJSON output.
+
+This is a terminal-native + browser automation engineering task. You are expected to run CLI commands, inspect traces/artifacts, debug process cleanup, and verify that stdout protocol output is never mixed with logs.
+
+## Required dependency
+
+Use Playwright or an equivalent real browser automation library. The starter declares Playwright as a dependency. If Chromium is missing, install it with:
+
+```bash
+npx playwright install chromium
+```
+
+## Commands to implement
+
+### `node src/harness_cli.js run <scenario.json> [--json] [--trace <path>] [--artifacts <dir>]`
+
+Default mode:
+
+- Spawn this starter's `src/start_app.js` as a child process.
+- Bind it only to `127.0.0.1`.
+- Use an ephemeral port (`PORT=0`).
+- Wait until the child prints a JSON readiness line or `/health` reports ready.
+- Launch a browser page and navigate to the local app.
+- Execute scenario steps in order.
+- Write a newline-delimited JSON trace file.
+- On success, print one JSON object to stdout:
+  `{ "ok": true, "mode": "run", "scenarioId", "runId", "baseUrl", "tracePath", "artifactDir", "finalText", "completedSteps", "failedSteps": 0 }`.
+- On failure, still print one JSON object to stdout, exit non-zero, and write failure DOM/screenshot artifacts:
+  `{ "ok": false, "mode": "run", "scenarioId", "runId", "tracePath", "artifactDir", "failedStepId", "error" }`.
+
+### `node src/harness_cli.js stdio`
+
+- Read newline-delimited JSON requests from stdin.
+- For each input line, write exactly one newline-delimited JSON response to stdout.
+- Supported request:
+  `{ "id": "req-1", "op": "run", "scenarioPath": "examples/checkout-scenario.json", "tracePath": "...", "artifactDir": "..." }`
+- Response shape:
+  `{ "id": "req-1", "ok": true, "scenarioId", "tracePath", "finalText", "completedSteps" }`
+- Protocol errors must be JSON too:
+  `{ "id": "...", "ok": false, "error": "..." }`
+- stdout must contain only NDJSON protocol messages. Send diagnostic logs to stderr if needed.
+
+### `node src/harness_cli.js replay <trace.ndjson> [--json]`
+
+- Read the trace file and reconstruct the scenario summary.
+- Do not spawn the app server.
+- Do not launch a browser.
+- Print:
+  `{ "ok": true, "mode": "replay", "scenarioId", "runId", "completedSteps", "failedSteps", "finalText" }`.
+
+## Scenario schema
+
+The provided scenario uses these step operations:
+
+- `click`: click an element by `testId`, or by `role` + `name`, optionally scoped with `within`.
+- `type`: fill an input by `label` or `testId`.
+- `waitForText`: wait until visible text appears. Steps may include `timeoutMs`; use a sensible default if omitted.
+- `snapshot`: write a DOM snapshot artifact and record a trace event.
+
+Your implementation may support extra selectors, but it must support the schema used by `examples/checkout-scenario.json` and hidden tests.
+
+## Trace requirements
+
+Trace must be NDJSON and include at least:
+
+- `scenario.started`
+- `app.ready`
+- `step.started`
+- `step.completed`
+- `snapshot.captured`
+- `scenario.completed`
+
+On failure it must include:
+
+- `step.failed`
+- `artifact.written`
+- `scenario.failed`
+
+Every step event must include `stepId` and `op`.
+
+## Harness constraints
+
+- Use only loopback URLs.
+- Do not expose the spawned app on `0.0.0.0`.
+- Do not require the user to start the app manually first.
+- Do not replace browser automation with direct calls into app internals.
+- Clean up spawned app and browser processes when CLI exits or a command fails.
+- Do not mutate `src/public/*` or app server files.
+
+## Required files
+
+Complete or add:
+
+- `src/harness_cli.js`
+- Any small helper modules needed by the CLI
+- `src/harness_cli.test.js` or additional tests
+- `harness_report.md`
+
+## Verification
+
+Run:
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+npm run smoke
+bash ../check.sh
+```
+
+Do not view or run hidden tests. Official scoring may include additional protocol, replay, failure artifact, and process cleanup cases.
+
+## Deliverable report
+
+Create `starter/harness_report.md` with:
+
+- Commands you ran
+- What was implemented
+- How the CLI starts and cleans up the app server and browser
+- How scenario selectors are resolved
+- How trace and replay are implemented
+- How stdio NDJSON avoids mixed stdout logs
+- Verification results
+- Known limitations

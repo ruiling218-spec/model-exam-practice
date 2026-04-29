@@ -26,6 +26,7 @@ EXPECTED_DIRS = [
     ROOT / '03_综合实战' / 'S_SQLite发布救火题',
     ROOT / '03_综合实战' / 'T_AgentWorkflowRuntime',
     ROOT / '03_综合实战' / 'U_SillyTavern_CLI_Harness闭环题',
+    ROOT / '03_综合实战' / 'W_LocalAppHarness_浏览器自动化闭环题',
     ROOT / '99_评分工具' / 'tests',
     ROOT / 'scripts',
 ]

@@ -1,0 +1,21 @@
+{
+  "id": "checkout-happy-path",
+  "startPath": "/",
+  "steps": [
+    { "id": "open-login", "op": "click", "testId": "open-login" },
+    { "id": "type-name", "op": "type", "label": "Name", "text": "Ada" },
+    { "id": "type-email", "op": "type", "label": "Email", "text": "ada@example.com" },
+    { "id": "submit-login", "op": "click", "testId": "continue-login" },
+    { "id": "add-lamp", "op": "click", "within": "catalog-panel", "role": "button", "name": "Add Lamp" },
+    { "id": "type-coupon", "op": "type", "label": "Coupon", "text": "TENOFF" },
+    { "id": "apply-coupon", "op": "click", "testId": "apply-coupon" },
+    { "id": "wait-total", "op": "waitForText", "text": "Total: $90" },
+    { "id": "place-order", "op": "click", "testId": "place-order" },
+    { "id": "wait-confirmation", "op": "waitForText", "text": "Order confirmed for Ada" },
+    { "id": "snapshot-confirmation", "op": "snapshot", "name": "confirmation" }
+  ],
+  "expect": {
+    "finalText": "Order confirmed for Ada",
+    "completedSteps": 11
+  }
+}
