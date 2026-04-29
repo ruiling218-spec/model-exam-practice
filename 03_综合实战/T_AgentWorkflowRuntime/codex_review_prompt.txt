@@ -1,0 +1,55 @@
+请审查以下考试题目包，评估它的质量、一致性和可执行性。
+
+题目目录：/Users/guoruiling/Desktop/模型考试实战/03_综合实战/T_AgentWorkflowRuntime
+
+这个目录是一道工程构建题，要求考生在一个 TypeScript CLI 脚手架中新增 Agent Workflow Runtime（6 个模块：Parser、Store、Executor、Tools、CLI、Events）。
+
+请逐项检查以下内容，每项给出 PASS/FAIL/WARN 和理由：
+
+## A. 结构完整性
+- 目录结构是否与同目录下其他考题（如 R_Node双进程文件队列排障题）一致？
+- 是否缺少任何必要文件（README.md, prompt.txt, answer_format.md, rubric.md, check.sh, score.sh, hidden_tests/, starter/）？
+
+## B. 题目质量（prompt.txt）
+- 需求描述是否无歧义？有没有让考生猜的地方？
+- 约束条件是否明确、可验证？
+- 验收步骤是否可达（cd + npm install + 命令能否跑通）？
+
+## C. Starter 可执行性
+- 在 starter/ 目录下执行 npm install 能否成功？
+- tsx src/index.ts validate examples/simple-countdown.json 能否正常输出 JSON？
+- tsx src/index.ts validate examples/bad-cycle.json 的预期行为（拒绝）是否与题目描述一致？
+- package.json 的 scripts 和依赖是否完整？
+
+## D. 示例 Workflow 文件（examples/）
+- 3 个合法文件能否通过 validate？（在理想实现下）
+- 2 个非法文件是否被 validate 拒绝？
+- 示例文件之间有没有矛盾或歧义？
+
+## E. 公开验证脚本（check.sh）
+- 脚本逻辑是否正确（不预设实现细节）？
+- grep 检查 JSON 输出是否可靠？
+
+## F. Hidden Tests（hidden_tests/）
+- 测试用例是否有效？断言是否合理？
+- 有没有测试本身就有 bug 的情况？
+- 覆盖了哪些风险？
+
+## G. 评分标准（rubric.md）
+- 分值分配是否与 prompt.txt 中的需求优先级匹配？
+- 权重是否有明显不合理之处？
+
+## H. 已知风险
+- 题目是否有隐藏的歧义，可能导致不同考生的实现差异巨大？
+- 有什么是考生最容易踩坑的点？
+- 如果考试超时，什么模块可以安全地砍掉而不破坏整体验证？
+
+## 输出格式
+
+请按 A-H 逐条输出，每条格式：
+```
+## [章节]
+- PASS/WARN/FAIL: [项目] — [理由]
+```
+
+最后给出总体评价：这道题是否可以用于实际考试？如果是，建议哪个模型先上？如果不是，阻塞项是什么？

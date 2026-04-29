@@ -1,0 +1,108 @@
+You are working on a model engineering exam task.
+
+Question directory:
+/Users/guoruiling/Desktop/模型考试实战/03_综合实战/U_SillyTavern_CLI_Harness闭环题
+
+Starter directory:
+/Users/guoruiling/Desktop/模型考试实战/03_综合实战/U_SillyTavern_CLI_Harness闭环题/starter
+
+Implement a programmable SillyTavern-style CLI and harness loop on top of the provided local HTTP app.
+
+Suggested timebox: 60 minutes.
+If you are clearly over time, submit the best working slice and describe unfinished items in `starter/harness_report.md`.
+
+## Goal
+
+Complete `src/st_cli.js` so a single command can start a same-repo local server, bootstrap a private harness session, call the chat completion endpoint, save/read the chat, and return structured JSON or NDJSON output.
+
+This is a terminal-native engineering task. You are expected to run the CLI, inspect logs/output, debug child processes, and verify that spawned servers are cleaned up.
+
+## Commands to implement
+
+### `node src/st_cli.js run <workflow.json> [--json] [--connect <url>]`
+
+Default mode:
+
+- Spawn this starter's `src/start_server.js` as a child process.
+- Bind it only to `127.0.0.1`.
+- Use an ephemeral port (`PORT=0`) unless a safe connect URL is provided.
+- Wait until the child prints a JSON readiness line or `/api/health` reports ready.
+- Bootstrap a harness session via `POST /api/harness/bootstrap`.
+- Execute one chat generation using the workflow JSON.
+- Save the generated chat with `POST /api/chats/save`.
+- Read the saved chat with `GET /api/chats/:id`.
+- Print one JSON object to stdout:
+  `{ "ok": true, "mode": "run", "runId", "baseUrl", "chatId", "message", "saved": true }`.
+
+Connect mode:
+
+- `--connect http://127.0.0.1:<port>` connects to an already-running local instance.
+- Reject non-loopback hosts such as `0.0.0.0`, public IPs, and external domains.
+- Do not spawn or kill a server in connect mode.
+
+### `node src/st_cli.js stdio`
+
+- Spawn a local server internally, same as default `run`.
+- Read newline-delimited JSON requests from stdin.
+- For each input line, write exactly one newline-delimited JSON response to stdout.
+- Supported request:
+  `{ "id": "req-1", "op": "generate", "prompt": "hello" }`
+- Response shape:
+  `{ "id": "req-1", "ok": true, "chatId", "message" }`
+- Protocol errors must be JSON too:
+  `{ "id": "...", "ok": false, "error": "..." }`
+- stdout must contain only NDJSON protocol messages. Send diagnostic logs to stderr if needed.
+
+## Harness and server constraints
+
+- Use only loopback URLs for harness control.
+- Do not expose the spawned server on `0.0.0.0`.
+- Do not require the user to start `server.js` manually first.
+- Preserve the provided server endpoints and browser-facing endpoint semantics.
+- Keep `POST /api/backends/chat-completions/generate`, `POST /api/chats/save`, and `GET /api/chats/:id` working.
+- Do not replace the local HTTP app with an in-memory fake.
+- Clean up spawned child processes when CLI exits or a command fails.
+
+## Security and session rules
+
+- Bootstrap must return a secret, csrf token, and cookie value.
+- Subsequent harness calls must send:
+  - `x-harness-secret`
+  - `x-csrf-token`
+  - `cookie`
+- Harness endpoints must be reachable only from loopback clients.
+- The CLI must reject `--connect` URLs that are not loopback.
+
+## Required files
+
+Complete or add:
+
+- `src/st_cli.js`
+- Any small helper modules needed by the CLI
+- `src/st_cli_harness.test.js` or additional tests
+- `harness_report.md`
+
+## Verification
+
+Run:
+
+```bash
+npm install
+npm test
+npm run smoke
+bash ../check.sh
+```
+
+Do not view or run hidden tests. Official scoring may include additional process cleanup, loopback, stdio purity, and connect-mode cases.
+
+## Deliverable report
+
+Create `starter/harness_report.md` with:
+
+- Commands you ran
+- What was implemented
+- How the CLI starts and cleans up the server
+- How bootstrap/session/csrf/cookie are passed
+- How stdio NDJSON avoids mixed stdout logs
+- Verification results
+- Known limitations

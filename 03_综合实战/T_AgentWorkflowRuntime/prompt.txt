@@ -1,0 +1,90 @@
+You are building an Agent Workflow Runtime into an existing TypeScript CLI scaffold at /Users/guoruiling/Desktop/模型考试实战/03_综合实战/T_AgentWorkflowRuntime/starter
+
+Suggested timebox: 60 minutes.
+If you are clearly over time, submit the best working slice and describe unfinished items in `starter/completion_report.md`.
+
+The starter has:
+- package.json and tsconfig.json (TypeScript + Vitest + Commander)
+- src/index.ts (Commander CLI entry, skeleton)
+- examples/ (5 JSON workflow files)
+- vitest.config.ts
+
+You must complete these modules. The starter may already contain placeholder files with these names; replace the placeholders with real implementations:
+- src/parser.ts — Workflow JSON parser and validator
+- src/store.ts — Filesystem-persisted runtime state store
+- src/executor.ts — Step execution engine
+- src/tools.ts — Whitelist tool call sandbox
+
+And COMPLETE src/index.ts with all CLI commands.
+
+Requirements:
+
+1. Parser (src/parser.ts)
+  - Parse JSON workflow files
+  - Validate: workflow id, version, steps required; step fields id, type required
+  - Step id uniqueness check
+  - next/then/else references must exist
+  - Reject unknown step type (allowed: set_state, branch, call_tool, wait_for_input, emit_event, complete)
+  - Static cycle detection: reject cycles across next / then / else links (DAG only)
+  - Return structured { valid, errors[] } or parsed Workflow object
+
+2. Store (src/store.ts)
+  - Filesystem persistence, one file per run: store/<runId>.json
+  - Each run: { runId, workflowId, status, currentStepId, state, stepResults, events, createdAt, updatedAt }
+  - Status values: created, running, waiting, failed, completed
+  - API: createRun, getRun, updateRun (atomic write — write tmp file then rename), appendEvent
+  - Must survive process restart
+
+3. Executor (src/executor.ts)
+  - Execute steps in order following next/then/else links
+  - set_state: merge state into run state
+  - branch: parse "$state.<field> <op> <value>" conditions only. Supported ops: > >= < <= == !=. NO eval/new Function/vm
+  - call_tool: invoke registered tool from tools.ts. Support $state.xxx and $steps.<id>.result arg references
+  - wait_for_input: set status to "waiting", stop execution
+  - emit_event: append specified event to run events
+  - complete: set status to "completed"
+  - Persist each step result in stepResults[stepId] so $steps.<id>.result survives process restart
+  - Skip completed call_tool steps on resume (idempotent — check event log for tool.completed with the same stepId)
+
+4. Tools (src/tools.ts)
+  - Registered tools:
+    - math.add(a, b) -> a + b
+    - text.template(template, vars) -> replace {{key}} with vars[key]
+    - state.append(path, value) -> state[path] += value, then return the updated value. Number + number means addition; otherwise concatenate as strings.
+  - Reject unregistered tools
+  - Log tool.called, tool.completed, tool.failed events
+  - Tool events must include stepId in data so idempotent resume never confuses two different steps that call the same tool
+
+5. CLI (complete src/index.ts)
+  - validate <file> -> { valid: true/false, errors: [...] }
+  - start <file> -> { runId, workflowId, status }
+  - status <runId> -> { runId, status, currentStepId, state }
+  - resume <runId> --input key=value -> { runId, status, state }
+  - events <runId> -> { runId, events: [...] }
+
+6. Events
+  - Must record: run.created, run.started, step.started, step.completed, run.waiting, run.resumed, run.completed, tool.called, tool.completed, tool.failed, run.failed
+
+7. Constraints
+  - NO eval, new Function, vm.createContext, node:vm
+  - Atomic writes: write to .tmp then rename
+  - Store files in store/<runId>.json only
+  - Max 300 lines per file
+  - Follow existing code style (2-space indent, no semicolons)
+  - Output directory for answer: starter/ directory itself, plus save modified/new files
+
+Steps to verify:
+```
+cd starter && npm install
+tsx src/index.ts validate examples/simple-countdown.json
+tsx src/index.ts start examples/simple-countdown.json
+tsx src/index.ts status <runId>
+tsx src/index.ts events <runId>
+tsx src/index.ts start examples/wait-and-resume.json
+tsx src/index.ts resume <runId> --input name=World
+bash ../check.sh
+```
+
+Deliverables:
+- All new and modified files in starter/
+- A completion report (completion_report.md) in starter/ with: what was built, file list, known limitations, verification results

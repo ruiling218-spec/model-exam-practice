@@ -1,0 +1,14 @@
+{
+  "name": "sillytavern-cli-harness-exam",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:server": "node src/start_server.js",
+    "cli": "node src/st_cli.js",
+    "quality": "node scripts/quality_gate.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "node --test src/*.test.js",
+    "clean": "rm -rf runtime"
+  }
+}

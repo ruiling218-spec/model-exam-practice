@@ -1,0 +1,12 @@
+{
+  "id": "role-router",
+  "version": "1.0",
+  "steps": [
+    { "id": "init", "type": "set_state", "state": { "role": "admin" }, "next": "check_role" },
+    { "id": "check_role", "type": "branch", "condition": "$state.role == \"admin\"", "then": "admin_greeting", "else": "user_greeting" },
+    { "id": "admin_greeting", "type": "call_tool", "tool": "text.template", "args": { "template": "Welcome, {{role}}!", "vars": { "role": "admin" } }, "result_key": "greeting", "next": "emit" },
+    { "id": "user_greeting", "type": "call_tool", "tool": "text.template", "args": { "template": "Hello, user!" }, "result_key": "greeting", "next": "emit" },
+    { "id": "emit", "type": "emit_event", "event_type": "greeting_issued", "event_data": { "message": "$steps.admin_greeting.result" }, "next": "done" },
+    { "id": "done", "type": "complete", "result": { "status": "done" } }
+  ]
+}

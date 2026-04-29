@@ -1,0 +1,9 @@
+{
+  "id": "greeter",
+  "version": "1.0",
+  "steps": [
+    { "id": "ask_name", "type": "wait_for_input", "prompt": "Enter your name", "result_key": "name", "next": "greet" },
+    { "id": "greet", "type": "call_tool", "tool": "text.template", "args": { "template": "Hello, {{name}}!", "vars": { "name": "$steps.ask_name.input.name" } }, "result_key": "greeting", "next": "complete_step" },
+    { "id": "complete_step", "type": "complete", "result": { "message": "$steps.greet.result" } }
+  ]
+}

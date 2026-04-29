@@ -1,0 +1,8 @@
+{
+  "id": "infinite-loop",
+  "version": "1.0",
+  "steps": [
+    { "id": "step_a", "type": "set_state", "state": { "x": 1 }, "next": "step_b" },
+    { "id": "step_b", "type": "call_tool", "tool": "math.add", "args": { "a": 0, "b": 1 }, "next": "step_a" }
+  ]
+}
